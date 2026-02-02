@@ -1,0 +1,30 @@
+CreateVpc
+
+aws ec2 create-vpc --cidr-block '172.16.0.0/16' --instance-tenancy 'default' --tag-specifications '{"resourceType":"vpc","tags":[{"key":"Name","value":"simplelinks-vpc"}]}' 
+ModifyVpcAttribute
+
+aws ec2 modify-vpc-attribute --vpc-id 'preview-vpc-1234' --enable-dns-support '{"value":false}' 
+DescribeVpcs
+
+aws ec2 describe-vpcs --vpc-ids 'preview-vpc-1234' 
+CreateSubnet
+
+aws ec2 create-subnet --vpc-id 'preview-vpc-1234' --cidr-block '172.16.128.0/20' --availability-zone 'ap-south-1a' --tag-specifications '{"resourceType":"subnet","tags":[{"key":"Name","value":"simplelinks-subnet-private1-ap-south-1a"}]}' 
+CreateInternetGateway
+
+aws ec2 create-internet-gateway --tag-specifications '{"ResourceType":"internet-gateway","Tags":[{"Key":"Name","Value":"simplelinks-igw"}]}' 
+AttachInternetGateway
+
+aws ec2 attach-internet-gateway --internet-gateway-id 'preview-igw-1234' --vpc-id 'preview-vpc-1234' 
+CreateRouteTable
+
+aws ec2 create-route-table --vpc-id 'preview-vpc-1234' --tag-specifications '{"resourceType":"route-table","tags":[{"key":"Name","value":"simplelinks-rtb-private1-ap-south-1a"}]}' 
+CreateRoute
+
+aws ec2 create-route --route-table-id 'preview-rtb-public-0' --destination-cidr-block '0.0.0.0/0' --gateway-id 'preview-igw-1234' 
+AssociateRouteTable
+
+aws ec2 associate-route-table --route-table-id 'preview-rtb-private-1' --subnet-id 'preview-subnet-private-1' 
+DescribeRouteTables
+
+aws ec2 describe-route-tables --route-table-ids  'preview-rtb-private-1' 
