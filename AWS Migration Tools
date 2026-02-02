@@ -1,0 +1,44 @@
+AWS Migration Tools
+
+Assessment & Discovery
+
+Application Discovery Service (ADS): Discovers servers, apps, and dependencies automatically.
+Migration Hub Strategy Recommendations: Suggests best migration/modernization strategy for each app.
+Migration Evaluator: Estimates migration cost and compares on-prem vs AWS.
+AWS OLA (Optimization & Licensing Assessment): Helps plan Windows/SQL licensing and right-sizing.
+
+Server / VM Migration
+
+AWS Application Migration Service (MGN): Lift-and-shift VMs to EC2 with continuous replication.
+AWS Server Migration Service (SMS): Legacy tool for agentless VM migration.
+
+Database Migration
+
+AWS Database Migration Service (DMS): Migrates databases with minimal downtime using CDC.
+AWS Schema Conversion Tool (SCT): Converts DB schema when moving to a different engine.
+
+Application Modernization
+
+AWS App2Container: Converts .NET/Java apps into Docker containers.
+AWS Migration Hub Refactor Spaces: Helps refactor monoliths into microservices.
+AWS Elastic Beanstalk Migration Tools: Deploy/migrate web apps easily.
+
+File & Storage Migration
+
+AWS DataSync: Transfers NFS/SMB/object storage data quickly.
+AWS Transfer Family: Migrates SFTP/FTPS/FTP servers to AWS.
+Bulk / Offline Migration
+AWS Snowball Edge: Physical device for tens of TB bulk data transfer.
+AWS Snowmobile: Truck-scale storage for massive data migrations (up to 100 PB).
+
+Hybrid Connectivity
+
+AWS Site-to-Site VPN: Secure network connection during migrations.
+AWS Direct Connect: Dedicated high-bandwidth migration link.
+AWS Transit Gateway: Central hub for connecting multiple networks/VPCs.
+
+Governance & Tracking
+
+AWS Migration Hub: Central dashboard to track all migrations.
+
+AWS Control Tower: Sets up a secure landing zone for migration.
